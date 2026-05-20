@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Temp / backup
+*.tmp
+*.bak
+*.log
+
+# Local notes (gitignore for private working files)
+_local/
+_drafts/
+
+# Node (if used later)
+node_modules/
+package-lock.json

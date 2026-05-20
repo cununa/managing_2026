@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LH +@ 콘텐츠 기획 제안 | 일월팀</title>
+<style>
+  :root {
+    --lh-blue: #0066B3;
+    --lh-blue-dark: #003a6e;
+    --lh-green: #8DC63F;
+    --bg: #0a0e17;
+    --bg-soft: #111827;
+    --card: #1a2332;
+    --card-hover: #243042;
+    --text: #f1f5f9;
+    --text-soft: #94a3b8;
+    --text-dim: #64748b;
+    --border: #2d3a4f;
+    --accent: #ffd54f;
+    --red: #ef5350;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  /* HERO */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 32px;
+    background:
+      radial-gradient(ellipse at top left, rgba(0,102,179,0.35) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(141,198,63,0.18) 0%, transparent 50%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(255,213,79,0.05) 0%, transparent 25%),
+      radial-gradient(circle at 80% 30%, rgba(141,198,63,0.08) 0%, transparent 25%);
+    pointer-events: none;
+  }
+  .hero-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(255,213,79,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(255,213,79,0.3);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+    background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(135deg, var(--lh-blue) 0%, var(--lh-green) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(16px, 1.6vw, 20px);
+    color: var(--text-soft);
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .hero-meta span strong { color: var(--text); font-weight: 600; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 56px;
+  }
+  .hero-stat {
+    padding: 24px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+  }
+  .hero-stat .num {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: 8px;
+  }
+
+  /* SECTIONS */
+  section.s {
+    padding: 100px 32px;
+  }
+  section.s.alt { background: var(--bg-soft); }
+  .s-head {
+    max-width: 1280px;
+    margin: 0 auto 48px;
+  }
+  .s-tag {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--lh-green);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .s-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .s-sub {
+    font-size: 17px;
+    color: var(--text-soft);
+    max-width: 720px;
+  }
+
+  /* DIAGNOSIS */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .diag-card {
+    padding: 28px;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+  .diag-card .ico {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .diag-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .diag-card p {
+    font-size: 14px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* SERIES */
+  .series-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .series {
+    background: var(--card);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, border-color 0.3s;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 0;
+  }
+  .series:hover {
+    transform: translateY(-4px);
+    border-color: var(--lh-blue);
+  }
+  .series-visual {
+    min-height: 360px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .series-body {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .series-num {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .series h3 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .series .tagline {
+    font-size: 16px;
+    color: var(--lh-green);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .series .desc {
+    font-size: 14px;
+    color: var(--text-soft);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .series .specs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .spec {
+    padding: 5px 12px;
+    background: rgba(0,102,179,0.15);
+    border: 1px solid rgba(0,102,179,0.3);
+    border-radius: 999px;
+    font-size: 12px;
+    color: #7cb9ed;
+    font-weight: 600;
+  }
+  .spec.green {
+    background: rgba(141,198,63,0.15);
+    border-color: rgba(141,198,63,0.3);
+    color: #b9e077;
+  }
+  .series .ref {
+    font-size: 12px;
+    color: var(--text-dim);
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .series .ref strong { color: var(--text-soft); }
+
+  /* VISUAL MOCKUPS */
+  .vis-1 { /* LH 24시 - cinematic */
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.6) 100%),
+      linear-gradient(135deg, #2d3a4f 0%, #6b7280 40%, #ffa726 100%);
+  }
+  .vis-1::before, .vis-1::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 50px;
+    background: #000;
+  }
+  .vis-1::before { top: 0; }
+  .vis-1::after { bottom: 0; }
+  .vis-1 .label {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 700;
+  }
+  .vis-1 .timecode {
+    position: absolute;
+    bottom: 60px;
+    left: 24px;
+    color: #ff5252;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    z-index: 2;
+  }
+
+  .vis-2 { /* About LH 미디어아트 - multivision */
+    background: linear-gradient(135deg, #fb8c00 0%, #d84315 50%, #4a148c 100%);
+    flex-direction: column;
+  }
+  .vis-2 .panels {
+    display: flex;
+    gap: 4px;
+    width: 80%;
+    aspect-ratio: 16 / 3;
+  }
+  .vis-2 .panel {
+    flex: 1;
+    background: linear-gradient(135deg, #ff9800, #d84315);
+    border: 2px solid rgba(0,0,0,0.4);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vis-2 .panel::after {
+    content: 'LH';
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #1565c0;
+    font-weight: 900;
+    font-size: 20px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .vis-2 .dim {
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .vis-3 { /* 동네 한 컷 - Cinemagraph polaroid */
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  }
+  .vis-3 .polaroid {
+    width: 70%;
+    background: white;
+    padding: 16px 16px 48px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    transform: rotate(-3deg);
+  }
+  .vis-3 .photo {
+    aspect-ratio: 4 / 3;
+    background:
+      linear-gradient(180deg, #ffb74d 0%, #ff7043 60%, #5d4037 100%);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vis-3 .photo::before {
+    content: '🌅';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-8px); }
+  }
+  .vis-3 .caption {
+    text-align: center;
+    margin-top: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #5d4037;
+  }
+
+  .vis-4 { /* 꿈의 집 - interview + AI */
+    background: linear-gradient(135deg, #311b92 0%, #1a237e 100%);
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px;
+  }
+  .vis-4 .frame {
+    width: 80%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vis-4 .interview {
+    background: linear-gradient(135deg, #424242, #212121);
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+  .vis-4 .interview::before {
+    content: '👤';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    opacity: 0.7;
+  }
+  .vis-4 .interview .q {
+    color: white;
+    font-size: 11px;
+    background: rgba(0,0,0,0.6);
+    padding: 4px 10px;
+    border-radius: 4px;
+    z-index: 2;
+  }
+  .vis-4 .ai {
+    background:
+      radial-gradient(circle at 30% 30%, #4fc3f7, transparent 50%),
+      radial-gradient(circle at 70% 60%, #b39ddb, transparent 50%),
+      linear-gradient(135deg, #1a237e, #4a148c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .vis-4 .arrow {
+    color: white;
+    font-size: 24px;
+    opacity: 0.8;
+  }
+
+  .vis-5 { /* 도시 비행 - aerial flythrough */
+    background:
+      linear-gradient(180deg, #0d47a1 0%, #1565c0 40%, #43a047 70%, #2e7d32 100%);
+    overflow: hidden;
+  }
+  .vis-5 .grid-ground {
+    position: absolute;
+    bottom: 0;
+    left: -20%;
+    right: -20%;
+    height: 50%;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 100%),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.15) 40px, rgba(255,255,255,0.15) 41px),
+      repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(255,255,255,0.1) 30px, rgba(255,255,255,0.1) 31px);
+    transform: perspective(400px) rotateX(60deg);
+  }
+  .vis-5 .data {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+  }
+  .vis-5 .data .big {
+    font-family: 'Courier New', monospace;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent);
+    text-shadow: 0 2px 12px rgba(255,213,79,0.5);
+  }
+  .vis-5 .data .lbl {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 6px;
+  }
+
+  /* TIMELINE */
+  .timeline-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .tl-stage {
+    padding: 24px;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .tl-stage::before {
+    content: attr(data-stage);
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    background: var(--lh-blue);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .tl-stage h4 {
+    font-size: 15px;
+    margin: 12px 0 8px;
+  }
+  .tl-stage .when {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .tl-stage p {
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* TABLE */
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .schedule-table th, .schedule-table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .schedule-table th {
+    background: rgba(0,102,179,0.1);
+    font-size: 12px;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-table tr.total td {
+    background: rgba(141,198,63,0.1);
+    font-weight: 700;
+    color: var(--lh-green);
+  }
+
+  /* STRENGTHS */
+  .strength-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .str-card {
+    padding: 32px 28px;
+    background: var(--card);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .str-card:hover {
+    border-color: var(--lh-green);
+    transform: translateY(-4px);
+  }
+  .str-card .ico {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+  .str-card h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .str-card .map {
+    font-size: 12px;
+    color: var(--lh-green);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .str-card p {
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+
+  /* FAQ */
+  .faq-list {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .faq {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .faq summary {
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: '+';
+    font-size: 24px;
+    color: var(--lh-green);
+    transition: transform 0.2s;
+  }
+  .faq[open] summary::after { transform: rotate(45deg); }
+  .faq .answer {
+    padding: 0 24px 20px;
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--lh-blue) 0%, var(--lh-blue-dark) 100%);
+    text-align: center;
+    padding: 80px 32px;
+    border-radius: 32px;
+    max-width: 1280px;
+    margin: 60px auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,213,79,0.15) 0%, transparent 30%),
+      radial-gradient(circle at 70% 70%, rgba(141,198,63,0.2) 0%, transparent 30%);
+    animation: rotate 30s linear infinite;
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .cta h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.3;
+  }
+  .cta p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.9);
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-quote {
+    background: rgba(0,0,0,0.25);
+    padding: 24px 32px;
+    border-radius: 16px;
+    margin-top: 32px;
+    border-left: 4px solid var(--accent);
+    text-align: left;
+    max-width: 720px;
+    margin: 32px auto 0;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-quote .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .cta-quote .quote {
+    font-size: 17px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.6;
+  }
+
+  footer {
+    text-align: center;
+    padding: 48px 32px;
+    color: var(--text-dim);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .series { grid-template-columns: 1fr; }
+    .series-visual { min-height: 240px; }
+    .timeline { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .timeline { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">📐 일월(ilwall) 팀 → 정재학 콘텐츠 팀장님 제안</div>
+      <h1>
+        카드뉴스 너머,<br>
+        <span class="accent">24개월 갈 시그니처 시리즈.</span>
+      </h1>
+      <p class="hero-sub">
+        기존 6월 7건은 그대로 유지하면서, 일월팀이 보유한 <strong>시네마틱 연출 · AI 영상 · 3D 모션 · 미디어아트</strong> 역량을 부각하는 <strong>+@ 시그니처 콘텐츠 5종</strong>을 단계적으로 도입하자는 제안입니다.
+      </p>
+      <div class="hero-meta">
+        <span><strong>작성:</strong> 일월 팀</span>
+        <span><strong>수신:</strong> 정재학 팀장 (인텔리안 DS / MEDIA밈)</span>
+        <span><strong>작성일:</strong> 2026-05-21</span>
+        <span><strong>도입 시점:</strong> 6월 오픈 이후 단계적</span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">5</div>
+          <div class="label">시그니처 시리즈</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">128+</div>
+          <div class="label">24개월 누적 편수</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">0</div>
+          <div class="label">착수 부담 (6월 1일 영향 X)</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">1.5×</div>
+          <div class="label">편당 제작 단가 (시리즈화로 효율)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="s alt">
+    <div class="s-head">
+      <div class="s-tag">01 · WHY NOW</div>
+      <h2 class="s-title">왜 지금, 카드뉴스만으로는 부족한가</h2>
+      <p class="s-sub">현재 6월 첫 달 크리에이티브 7건은 이미지·인포그래픽·플랫 일러스트 톤이 주류입니다. 24개월간 480건+ 운영 동안 같은 톤이 반복되면 임직원은 "또 그거"로 인지하고, LH 브랜드의 격이 점진적으로 떨어집니다.</p>
+    </div>
+
+    <div class="diag-grid">
+      <div class="diag-card">
+        <div class="ico">📰</div>
+        <h3>"또 카드뉴스" 피로감</h3>
+        <p>2D 플랫 일러스트 톤이 7건 중 5건. 같은 비주얼 언어가 매주 반복되면 첫 달에 50% 시청률이 3개월 뒤 20%로 떨어집니다.</p>
+      </div>
+      <div class="diag-card">
+        <div class="ico">🎬</div>
+        <h3>PM이 이미 영상 방향 제시</h3>
+        <p>"AI 같은 것으로 숏츠 형태도 필요할 것으로 보입니다." — 본 제안은 PM의 방향성과 정확히 정합합니다.</p>
+      </div>
+      <div class="diag-card">
+        <div class="ico">🎯</div>
+        <h3>일월팀 경쟁력 가시화</h3>
+        <p>카드뉴스만 만드는 외주사 vs <strong>전략적 콘텐츠 파트너</strong>. 24개월 후 LH가 "일월팀과 일하길 잘했다"고 느끼게 만드는 차별점이 필요합니다.</p>
+      </div>
+      <div class="diag-card">
+        <div class="ico">📊</div>
+        <h3>운영 안정성</h3>
+        <p>시리즈 IP 구조는 매월 신규 기획 부담을 줄입니다. 카드뉴스는 매번 새로 짜야 하지만, 시리즈는 템플릿이 살아 움직입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERIES -->
+  <section class="s">
+    <div class="s-head">
+      <div class="s-tag">02 · THE 5 SERIES</div>
+      <h2 class="s-title">+@ 시그니처 콘텐츠 5종</h2>
+      <p class="s-sub">각 시리즈는 일월팀의 특정 강점에 매핑되어 있으며, 월 1회 또는 분기 1회로 편성됩니다. 5개를 다 채택할 필요는 없습니다. 1~2개만 채택해도 카드뉴스 톤 탈피에 충분합니다.</p>
+    </div>
+
+    <div class="series-list">
+
+      <!-- Series 1: LH 24시 -->
+      <article class="series">
+        <div class="series-visual vis-1">
+          <span class="label">LH 24:00</span>
+          <span class="timecode">● REC 00:15:00</span>
+        </div>
+        <div class="series-body">
+          <div class="series-num">SERIES ① · 시네마틱 마이크로 다큐</div>
+          <h3>LH 24시</h3>
+          <p class="tagline">실거주자의 "하루 한 장면"을 15초 시네마틱으로</p>
+          <p class="desc">실제 LH 임대주택 입주민, 신도시 거주자, 임직원의 하루를 영화처럼. AI 영상 + 실사 합성으로 카드뉴스가 절대 만들 수 없는 감정 이입. 24개월 후 = LH 시그니처 다큐 IP 1개 축적.</p>
+          <div class="specs">
+            <span class="spec">월 1회</span>
+            <span class="spec">15~30초</span>
+            <span class="spec">LH-NOW</span>
+            <span class="spec green">강점: 시네마틱 연출</span>
+          </div>
+          <div class="ref">
+            <strong>레퍼런스 톤</strong> · Apple "Shot on iPhone", 토스 시그니처, 일본 NHK 미니 다큐<br>
+            <strong>6월 파일럿</strong> · "월요일 아침 7시, 동탄 임대아파트 거주자 박지훈 씨의 출근"
+          </div>
+        </div>
+      </article>
+
+      <!-- Series 2: About LH Media Art -->
+      <article class="series">
+        <div class="series-visual vis-2">
+          <div class="panels">
+            <div class="panel"></div>
+            <div class="panel"></div>
+            <div class="panel"></div>
+          </div>
+          <div class="dim">5760 × 1080 · 16:3 · MULTI-VISION</div>
+        </div>
+        <div class="series-body">
+          <div class="series-num">SERIES ② · 시즌제 추상 미디어아트</div>
+          <h3>About LH 미디어아트</h3>
+          <p class="tagline">사장님실 멀티비전을 메인 캔버스로, 봄·여름·가을·겨울 시즌제</p>
+          <p class="desc">현재 가을 단풍 샘플 톤을 12개월 시즌제로 확장. 사장님실 → 본사 로비 → 지역본부 환영 영상으로 다용도 배포. 한 번 만들면 여러 공간에서 재사용되는 자산형 콘텐츠.</p>
+          <div class="specs">
+            <span class="spec">월 1회</span>
+            <span class="spec">30초 무한 루프</span>
+            <span class="spec">사장님실 + 로비</span>
+            <span class="spec green">강점: 3D / 미디어아트</span>
+          </div>
+          <div class="ref">
+            <strong>레퍼런스 톤</strong> · teamLab, Beeple, Apple Park 디스플레이, BMW 광고 인트로<br>
+            <strong>6월 파일럿</strong> · "초록 비, LH 물결" — 비 오는 단풍나무에서 LH 로고로
+          </div>
+        </div>
+      </article>
+
+      <!-- Series 3: 동네 한 컷 -->
+      <article class="series">
+        <div class="series-visual vis-3">
+          <div class="polaroid">
+            <div class="photo"></div>
+            <div class="caption">위례 호수공원 · 18:42</div>
+          </div>
+        </div>
+        <div class="series-body">
+          <div class="series-num">SERIES ③ · 일러스트 + Cinemagraph</div>
+          <h3>동네 한 컷</h3>
+          <p class="tagline">LH 신도시·임대주택 단지의 일상을 따뜻한 일러스트 + 부드러운 모션</p>
+          <p class="desc">정적 그림 위에 한 가지 요소만 움직이는 Cinemagraph 기법. 노을 지는 호수공원의 물결만 잔잔히 흐르거나, 놀이터 그네만 슬로우 모션으로. 카드뉴스보다 격 ↑, 영상보다 가벼움.</p>
+          <div class="specs">
+            <span class="spec">격주 1회</span>
+            <span class="spec">10~15초</span>
+            <span class="spec">LH-FLOW</span>
+            <span class="spec green">강점: 일러스트 시그니처</span>
+          </div>
+          <div class="ref">
+            <strong>레퍼런스 톤</strong> · 카카오뱅크 일러스트, 미야자키 모션, 뉴진스 MV 일러 시퀀스<br>
+            <strong>6월 파일럿</strong> · "위례 호수공원 노을" — 노을과 물결만 슬로우 모션
+          </div>
+        </div>
+      </article>
+
+      <!-- Series 4: 꿈의 집 -->
+      <article class="series">
+        <div class="series-visual vis-4">
+          <div class="frame interview">
+            <span class="q">Q. 어떤 집에 살고 싶으세요?</span>
+          </div>
+          <div class="arrow">↓ AI 비주얼라이제이션 ↓</div>
+          <div class="frame ai">DREAM HOUSE · AI RENDER</div>
+        </div>
+        <div class="series-body">
+          <div class="series-num">SERIES ④ · 인터뷰 X AI 비주얼</div>
+          <h3>꿈의 집</h3>
+          <p class="tagline">임직원에게 "어떤 집에 살고 싶나요" → AI가 그 꿈을 영상으로</p>
+          <p class="desc">짧은 임직원 인터뷰 + 그 답변을 AI가 30초 영상으로 시각화. "옥상에서 텃밭 키우는 집"이라고 답하면, AI가 실제로 그 옥상 텃밭 풍경을 만들어줍니다. 동료가 나오는 콘텐츠는 시청률이 폭증합니다.</p>
+          <div class="specs">
+            <span class="spec">분기 1회</span>
+            <span class="spec">30~60초</span>
+            <span class="spec">LH-FLOW</span>
+            <span class="spec green">강점: AI 영상 + 다큐</span>
+          </div>
+          <div class="ref">
+            <strong>레퍼런스 톤</strong> · Humans of New York, 토스 "내가 만난 사람", Airbnb Belong Anywhere<br>
+            <strong>6월 파일럿</strong> · "옥상 텃밭이 있는 집" — 임직원 1명 인터뷰 + AI 비주얼
+          </div>
+        </div>
+      </article>
+
+      <!-- Series 5: 도시 비행 -->
+      <article class="series">
+        <div class="series-visual vis-5">
+          <div class="grid-ground"></div>
+          <div class="data">
+            <div class="big">1,247</div>
+            <div class="lbl">SEDAE · 위례 신도시</div>
+          </div>
+        </div>
+        <div class="series-body">
+          <div class="series-num">SERIES ⑤ · AI 항공 플라이스루</div>
+          <h3>도시 비행</h3>
+          <p class="tagline">LH 신도시를 AI로 항공 플라이스루 + 데이터 오버레이</p>
+          <p class="desc">위례·동탄·세종·평촌·판교 등 LH가 만든 도시를 15초 항공 시점. 드론 푸티지 + AI 업스케일 + "1,247세대 / 64,000명 거주 / 평균 통근 32분" 같은 데이터 모션 오버레이. 시네마틱 + 정보 + 자랑.</p>
+          <div class="specs">
+            <span class="spec">월 1회</span>
+            <span class="spec">15초</span>
+            <span class="spec">LH-NOW</span>
+            <span class="spec green">강점: AI + 데이터 비주얼</span>
+          </div>
+          <div class="ref">
+            <strong>레퍼런스 톤</strong> · Apple Maps 플라이오버, Netflix 다큐 인트로, Bloomberg 데이터 비주얼<br>
+            <strong>6월 파일럿</strong> · "위례 신도시 항공 15초 + 핵심 데이터 3개"
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="s alt">
+    <div class="s-head">
+      <div class="s-tag">03 · ROADMAP</div>
+      <h2 class="s-title">단계적 도입 — 6월 오픈 이후</h2>
+      <p class="s-sub">5개 시리즈를 한 번에 시작하지 않습니다. 6월 1일 정상 운영 부담은 0. 7월부터 1개씩 도입해 10월에 풀 라인업 완성, 2027년 시즌 2로 진화시킵니다.</p>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline">
+        <div class="tl-stage" data-stage="STEP 1">
+          <h4>파일럿</h4>
+          <div class="when">2026.06 ~ 07</div>
+          <p>시리즈 ②(미디어아트) 6월 1편<br>시리즈 ①(다큐) 7월 1편<br>LH 측 반응 확인</p>
+        </div>
+        <div class="tl-stage" data-stage="STEP 2">
+          <h4>본격 가동</h4>
+          <div class="when">2026.08 ~ 09</div>
+          <p>시리즈 ②+①+③ 정착<br>월 3편 안정 운영<br>편성표 v2 확정</p>
+        </div>
+        <div class="tl-stage" data-stage="STEP 3">
+          <h4>풀 라인업</h4>
+          <div class="when">2026.10 ~ 12</div>
+          <p>시리즈 ④, ⑤ 추가<br>5개 시리즈 동시 운영<br>월 5~6편 시그니처</p>
+        </div>
+        <div class="tl-stage" data-stage="STEP 4">
+          <h4>시즌 2 기획</h4>
+          <div class="when">2027.01 ~</div>
+          <p>1년차 데이터 기반<br>시즌 2 콘셉트 업데이트<br>LH 측 만족도 ↑</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 56px; font-size: 20px;">📅 24개월 누적 편성</h3>
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>시리즈</th>
+            <th>주기</th>
+            <th>24개월 편수</th>
+            <th>메인 채널</th>
+            <th>보조 채널</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>① LH 24시 (다큐)</td>
+            <td>월 1회</td>
+            <td>24편</td>
+            <td>LH-NOW</td>
+            <td>사장님실, 로비</td>
+          </tr>
+          <tr>
+            <td>② About LH 미디어아트</td>
+            <td>월 1회</td>
+            <td>24편</td>
+            <td>사장님실</td>
+            <td>로비, 지역본부</td>
+          </tr>
+          <tr>
+            <td>③ 동네 한 컷</td>
+            <td>격주</td>
+            <td>48편</td>
+            <td>LH-FLOW</td>
+            <td>로비</td>
+          </tr>
+          <tr>
+            <td>④ 꿈의 집</td>
+            <td>분기 1회</td>
+            <td>8편</td>
+            <td>LH-FLOW</td>
+            <td>사내 SNS</td>
+          </tr>
+          <tr>
+            <td>⑤ 도시 비행</td>
+            <td>월 1회</td>
+            <td>24편</td>
+            <td>LH-NOW</td>
+            <td>사장님실, 외부 홍보</td>
+          </tr>
+          <tr class="total">
+            <td colspan="2">총계</td>
+            <td>128편 +@</td>
+            <td colspan="2">기존 480건과 별도</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STRENGTHS -->
+  <section class="s">
+    <div class="s-head">
+      <div class="s-tag">04 · CORE STRENGTHS</div>
+      <h2 class="s-title">일월팀의 4대 강점 매핑</h2>
+      <p class="s-sub">각 시리즈는 일월팀의 핵심 역량 하나에 1:1로 매핑되어 있어서, 5개 모두 진행하면 일월팀의 전체 역량이 자연스럽게 가시화됩니다.</p>
+    </div>
+
+    <div class="strength-grid">
+      <div class="str-card">
+        <div class="ico">🎬</div>
+        <h4>시네마틱 연출</h4>
+        <div class="map">→ ① LH 24시 · ④ 꿈의 집</div>
+        <p>AI 영상 시대에도 "스토리텔링"이 핵심. 일월팀은 단순 영상 제작이 아니라 연출·각본·시퀀스 설계가 가능합니다.</p>
+      </div>
+      <div class="str-card">
+        <div class="ico">🤖</div>
+        <h4>AI 영상 제작</h4>
+        <div class="map">→ ④ 꿈의 집 · ⑤ 도시 비행</div>
+        <p>Runway / Sora / Kling / Pika 등 최신 AI 영상 도구 활용. 일반 영상 제작사가 따라올 수 없는 영역.</p>
+      </div>
+      <div class="str-card">
+        <div class="ico">🌿</div>
+        <h4>3D 모션 / 미디어아트</h4>
+        <div class="map">→ ② About LH 미디어아트</div>
+        <p>사장님실급 멀티비전 비표준 비율(5760×1080) 작업 가능. 추상 모션 그래픽으로 공간의 격을 결정짓는 역량.</p>
+      </div>
+      <div class="str-card">
+        <div class="ico">🎨</div>
+        <h4>일러스트 + 시그니처</h4>
+        <div class="map">→ ③ 동네 한 컷</div>
+        <p>카드뉴스에서 한 단계 위. Cinemagraph 기법으로 일러스트에 생명을 불어넣는 일월팀만의 톤.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="s alt">
+    <div class="s-head">
+      <div class="s-tag">05 · FAQ</div>
+      <h2 class="s-title">예상 반론 & 답변</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq">
+        <summary>Q. 예산이 추가로 필요하지 않나?</summary>
+        <div class="answer">기존 480건 규모 안에서 시리즈를 끼워 편성. 편당 평균 일반 콘텐츠의 1.5배 수준이지만, 시리즈 IP 구조라 템플릿 재사용으로 전체 평균 단가 유지 가능합니다.</div>
+      </details>
+      <details class="faq">
+        <summary>Q. LH 측에서 거부하면 어떻게 하나?</summary>
+        <div class="answer">5개를 선택지로 제시 → LH가 1~2개만 채택해도 OK. 그래도 카드뉴스 톤에서 벗어나는 효과는 충분합니다. 모두 거부될 가능성은 낮습니다 — 이미 PM이 "AI 영상" 방향을 제시했기 때문.</div>
+      </details>
+      <details class="faq">
+        <summary>Q. 착수 일정 빠듯한데 지금 추가 부담 아닌가?</summary>
+        <div class="answer">6월 1일 오픈 후 단계적 적용. 7월부터 1편씩 도입. <strong>착수 시점에는 영향 0</strong>. 본 제안은 "지금 결정만 받고, 실제 작업은 6월 이후"입니다.</div>
+      </details>
+      <details class="faq">
+        <summary>Q. AI 영상 품질이 보장되나?</summary>
+        <div class="answer">시리즈 ②(미디어아트)는 이미 1920×1080 가을 단풍 샘플 보유. 시리즈 ①·④·⑤는 6월 중 파일럿 영상 1편으로 품질 검증 후 본격 시작. 품질 미달 시 해당 시리즈 보류 가능.</div>
+      </details>
+      <details class="faq">
+        <summary>Q. 일월팀 인력이 감당 가능한가?</summary>
+        <div class="answer">시리즈 IP는 1편 제작 후 템플릿 재사용. 시즌 ②(미디어아트)는 4계절 12편이 사실상 같은 템플릿 + 텍스처 변경. 인력 부담은 일반 콘텐츠 대비 1.5~2배지만, 매번 신규 기획하는 부담은 사라집니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- NEXT ACTIONS -->
+  <section class="s">
+    <div class="s-head">
+      <div class="s-tag">06 · NEXT ACTIONS</div>
+      <h2 class="s-title">다음 액션 — 5월 26일까지</h2>
+    </div>
+
+    <div class="strength-grid">
+      <div class="str-card">
+        <div class="ico">👥</div>
+        <h4>일월팀 내부 (~5/23)</h4>
+        <p>본 제안서 내부 리뷰 (Xiu / Joy / 하린)<br>시리즈별 무드보드 1장씩 제작<br>예상 제작 시간 · 단가 산정</p>
+      </div>
+      <div class="str-card">
+        <div class="ico">📨</div>
+        <h4>외부 제안 (~5/26)</h4>
+        <p>정재학 팀장님께 1차 의견 요청<br>김소영 매니저 (QA·기획) 사전 톤 협의<br>이광사 상무 보고용 1페이지 요약</p>
+      </div>
+      <div class="str-card">
+        <div class="ico">🚀</div>
+        <h4>의사결정 후 (5월 말)</h4>
+        <p>채택 시리즈 6월 파일럿 시작<br>24개월 시리즈 편성표 확정<br>콘텐츠 운영 계획서 v2 반영</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding: 0 32px;">
+    <div class="cta">
+      <h2>"기존 7건은 안 건드립니다.<br>24개월 후 LH가 일월팀과<br>일하길 잘했다고 느끼게 만듭니다."</h2>
+      <p>본 제안의 핵심은 추가가 아니라 <strong>레벨 업</strong>입니다. 외주 콘텐츠팀에서 <strong>전략적 콘텐츠 파트너</strong>로 자리잡는 24개월의 시작입니다.</p>
+      <div class="cta-quote">
+        <div class="label">XIU 9370 · 2026-05-21 12:47</div>
+        <div class="quote">"저들이 짜준 콘텐츠들이 좀 재미없어서 +@로 몇가지 더 비주얼 주류의 우리만의 장점을 부각하는 콘텐츠 기획을 좀 내밀어서 팀장님께 한번 의견 물어보거나 아이템을 바꾸는것도 얘기해보면 좋을것 같아."</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    작성: 일월(ilwall) 팀 · 2026-05-21 · LH 한국토지주택공사 전자게시판 콘텐츠 제작 및 운영 용역 · 인텔리안시스템즈
+  </footer>
+
+</body>
+</html>

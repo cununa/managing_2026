@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>일월(ilwall) 팀 · LH 프로젝트 관리 허브</title>
+<meta name="description" content="LH 한국토지주택공사 전자게시판 콘텐츠 제작 및 운영 용역 - 일월팀 업무 리스트 및 신규 콘텐츠 기획 제안">
+<style>
+  :root {
+    --lh-blue: #0066B3;
+    --lh-blue-dark: #003a6e;
+    --lh-green: #8DC63F;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1a2332;
+    --text-soft: #5a6677;
+    --text-dim: #94a3b8;
+    --border: #e3e8ef;
+    --accent: #ffd54f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background:
+      radial-gradient(ellipse at top right, rgba(0,102,179,0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    padding: 64px 32px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+  .brand .logo {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--lh-blue) 0%, var(--lh-green) 100%);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 900; font-size: 16px; letter-spacing: -0.5px;
+  }
+  .brand .name { font-weight: 800; font-size: 16px; }
+  .brand .name span { color: var(--text-soft); font-weight: 500; }
+
+  .hero h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+  .hero h1 .blue { color: var(--lh-blue); }
+  .hero .sub { font-size: 16px; color: var(--text-soft); max-width: 720px; margin-bottom: 24px; }
+  .hero .meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--text-dim); }
+  .hero .meta strong { color: var(--text); }
+  .dday {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    background: rgba(229,57,53,0.1);
+    color: #c62828;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    margin-top: 16px;
+  }
+  .dday .num { background: #c62828; color: white; padding: 1px 10px; border-radius: 999px; font-size: 12px; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 48px 32px; }
+
+  .section-label {
+    font-size: 12px; letter-spacing: 3px; color: var(--lh-blue);
+    text-transform: uppercase; font-weight: 800; margin-bottom: 8px;
+  }
+  .section-title { font-size: 22px; font-weight: 800; margin-bottom: 24px; }
+
+  /* CARDS */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+  .doc-card {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: flex; flex-direction: column;
+  }
+  .doc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,102,179,0.15);
+    border-color: var(--lh-blue);
+  }
+  .doc-card .visual { height: 180px; position: relative; overflow: hidden; }
+  .visual-todo {
+    background:
+      linear-gradient(135deg, rgba(0,102,179,0.9), rgba(0,58,110,0.95)),
+      repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.05) 20px, rgba(255,255,255,0.05) 22px);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .visual-todo::before {
+    content: '✓';
+    position: absolute;
+    color: rgba(255,255,255,0.2);
+    font-size: 160px; font-weight: 800;
+    top: -30px; right: -10px;
+  }
+  .visual-todo .badge { position: relative; z-index: 2; color: white; text-align: center; }
+  .visual-todo .badge .num { font-size: 48px; font-weight: 900; line-height: 1; }
+  .visual-todo .badge .label { font-size: 13px; letter-spacing: 3px; opacity: 0.9; margin-top: 6px; text-transform: uppercase; }
+
+  .visual-proposal {
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,213,79,0.3), transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(141,198,63,0.3), transparent 50%),
+      linear-gradient(135deg, #1a1a2e, #16213e);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+  }
+  .visual-proposal::before {
+    content: '✨';
+    position: absolute;
+    font-size: 80px; top: 20px; right: 30px;
+    opacity: 0.7;
+  }
+  .visual-proposal .badge { position: relative; z-index: 2; text-align: center; }
+  .visual-proposal .badge .num { font-size: 48px; font-weight: 900; line-height: 1; color: var(--accent); }
+  .visual-proposal .badge .label { font-size: 13px; letter-spacing: 3px; opacity: 0.9; margin-top: 6px; text-transform: uppercase; }
+
+  .doc-card .body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
+  .doc-card .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 4px 10px; border-radius: 4px; margin-bottom: 12px;
+    width: fit-content;
+  }
+  .tag-todo { background: rgba(0,102,179,0.1); color: var(--lh-blue); }
+  .tag-proposal { background: rgba(141,198,63,0.15); color: #4a8a17; }
+  .doc-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.3px; }
+  .doc-card p { font-size: 14px; color: var(--text-soft); line-height: 1.65; margin-bottom: 20px; flex: 1; }
+  .doc-card .footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); }
+  .doc-card .footer .date { font-size: 12px; color: var(--text-dim); }
+  .doc-card .footer .arrow { color: var(--lh-blue); font-weight: 700; font-size: 14px; transition: transform 0.2s; }
+  .doc-card:hover .footer .arrow { transform: translateX(4px); }
+
+  /* INFO STRIP */
+  .info-strip {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  .info-item .label { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+  .info-item .value { font-size: 15px; font-weight: 700; color: var(--text); }
+  .info-item .value.blue { color: var(--lh-blue); }
+
+  /* TEAM */
+  .team-section {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .person {
+    padding: 16px 18px;
+    background: var(--bg);
+    border-radius: 10px;
+    border-left: 3px solid var(--lh-blue);
+  }
+  .person .role { font-size: 11px; color: var(--text-dim); letter-spacing: 0.5px; margin-bottom: 4px; font-weight: 600; }
+  .person .name { font-weight: 700; margin-bottom: 4px; }
+  .person .name .star { color: var(--accent); font-size: 13px; }
+  .person .contact { font-size: 12px; color: var(--text-soft); }
+
+  /* TIMELINE STRIP */
+  .timeline-strip {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 24px 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .tl-item {
+    min-width: 140px;
+    padding: 12px 14px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .tl-item.active { border-color: var(--lh-blue); background: rgba(0,102,179,0.05); }
+  .tl-item.dday { border-color: #c62828; background: rgba(229,57,53,0.05); }
+  .tl-arrow { color: var(--text-dim); padding: 0 6px; font-size: 16px; flex-shrink: 0; }
+  .tl-item .when { font-weight: 800; color: var(--text); margin-bottom: 2px; }
+  .tl-item .what { color: var(--text-soft); font-size: 11px; }
+
+  /* QUOTE */
+  .quote-box {
+    background: linear-gradient(135deg, var(--lh-blue) 0%, var(--lh-blue-dark) 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 20px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 24px;
+    font-size: 140px;
+    font-family: Georgia, serif;
+    opacity: 0.15;
+    line-height: 1;
+  }
+  .quote-box .quote { font-size: 17px; font-weight: 600; line-height: 1.7; position: relative; z-index: 1; margin-bottom: 16px; }
+  .quote-box .author { font-size: 13px; opacity: 0.85; position: relative; z-index: 1; }
+
+  footer {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-dim);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    background: white;
+  }
+  footer a { color: var(--lh-blue); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    main { padding: 32px 20px; }
+    .quote-box { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="logo">일월</div>
+        <div class="name">
+          ilwall (일월) 팀 <span>· LH 프로젝트 관리 허브</span>
+        </div>
+      </div>
+
+      <h1>
+        <span class="blue">LH 전자게시판</span> 콘텐츠 제작 및 운영 용역<br>
+        팀원 업무 공유 사이트
+      </h1>
+      <p class="sub">
+        2026년 6월 1일 정상 운영 개시 D-Day까지의 업무 우선순위와, 일월팀만의 비주얼 강점을 부각시킬 신규 콘텐츠 기획안을 모아둔 공간입니다.
+      </p>
+
+      <div class="meta">
+        <span><strong>발주처</strong> LH 한국토지주택공사</span>
+        <span><strong>수주사</strong> ㈜인텔리안시스템즈</span>
+        <span><strong>콘텐츠 파트너</strong> 일월(ilwall)</span>
+        <span><strong>과업기간</strong> 2026.06 ~ 2028.05 (24개월)</span>
+      </div>
+
+      <div class="dday">
+        <span class="num">D-11</span>
+        2026-06-01 정상 운영 개시까지
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="info-strip">
+      <div class="info-item">
+        <div class="label">총 디바이스</div>
+        <div class="value blue">239대</div>
+      </div>
+      <div class="info-item">
+        <div class="label">월 콘텐츠</div>
+        <div class="value blue">20건+</div>
+      </div>
+      <div class="info-item">
+        <div class="label">24개월 누적</div>
+        <div class="value blue">480건+</div>
+      </div>
+      <div class="info-item">
+        <div class="label">크리에이티브 6월</div>
+        <div class="value">7건</div>
+      </div>
+      <div class="info-item">
+        <div class="label">22일 마감 약속</div>
+        <div class="value">영상 시안 3건</div>
+      </div>
+    </div>
+
+    <div class="section-label">PROJECT TIMELINE</div>
+    <h2 class="section-title">📅 핵심 마일스톤</h2>
+    <div class="timeline-strip">
+      <div class="tl-item"><div class="when">~05.13</div><div class="what">착수·분석 완료</div></div>
+      <span class="tl-arrow">→</span>
+      <div class="tl-item active"><div class="when">05.19~28</div><div class="what">집중 교체</div></div>
+      <span class="tl-arrow">→</span>
+      <div class="tl-item"><div class="when">05.22</div><div class="what">영상 시안 3건 공유</div></div>
+      <span class="tl-arrow">→</span>
+      <div class="tl-item"><div class="when">05.28~31</div><div class="what">시운전 / QA</div></div>
+      <span class="tl-arrow">→</span>
+      <div class="tl-item dday"><div class="when">06.01</div><div class="what">🔴 정상 운영 개시</div></div>
+      <span class="tl-arrow">→</span>
+      <div class="tl-item"><div class="when">~2028.05</div><div class="what">24개월 운영</div></div>
+    </div>
+
+    <div class="section-label">DOCUMENTS</div>
+    <h2 class="section-title">📂 팀 공유 문서 2종</h2>
+
+    <div class="grid">
+
+      <a class="doc-card" href="LH_일월팀_업무리스트_05_21.html">
+        <div class="visual visual-todo">
+          <div class="badge">
+            <div class="num">10</div>
+            <div class="label">To-Do Items</div>
+          </div>
+        </div>
+        <div class="body">
+          <span class="tag tag-todo">현재 업무 · 마감 임박</span>
+          <h3>일월팀 업무 리스트</h3>
+          <p>
+            P0~P3 우선순위 기반 워크 To-Do. 5월 22일 영상 시안 3건 약속부터 6월 1일 D-Day까지의 마감 일정과, 크리에이티브 7건 영상화 작업 매트릭스.
+          </p>
+          <div class="footer">
+            <span class="date">2026-05-21 업데이트</span>
+            <span class="arrow">열기 →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="doc-card" href="LH_+@콘텐츠기획제안_웹형_05_21.html">
+        <div class="visual visual-proposal">
+          <div class="badge">
+            <div class="num">+5</div>
+            <div class="label">Signature Series</div>
+          </div>
+        </div>
+        <div class="body">
+          <span class="tag tag-proposal">신규 제안 · 팀장 보고용</span>
+          <h3>+@ 신규 콘텐츠 기획 제안서</h3>
+          <p>
+            기존 7건은 그대로 유지하면서, 일월팀의 시네마틱 연출 · AI 영상 · 3D 모션 · Cinemagraph 역량을 부각하는 +@ 시그니처 시리즈 5종 제안. 24개월 128편+ 누적 IP 구축.
+          </p>
+          <div class="footer">
+            <span class="date">2026-05-21 작성</span>
+            <span class="arrow">열기 →</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="section-label">TEAM</div>
+    <h2 class="section-title">👥 핵심 컨택트</h2>
+    <div class="team-section">
+      <div style="font-size:13px; color:var(--text-soft); margin-bottom:8px;">
+        ⭐ 표시는 명함 수령자 (인텔리안 DS사업부) · 본 사이트는 일월팀 내부 공유용
+      </div>
+      <div class="team-grid">
+        <div class="person">
+          <div class="role">콘텐츠 PL · 인텔리안 DS / MEDIA밈</div>
+          <div class="name">정재학 팀장 <span class="star">⭐</span></div>
+          <div class="contact">010-7208-2519<br>jaehak.jung@intelliansys.co.kr</div>
+        </div>
+        <div class="person">
+          <div class="role">QA · 기획 · 인텔리안 DS / MEDIA밈</div>
+          <div class="name">김소영 매니저 <span class="star">⭐</span></div>
+          <div class="contact">010-3303-4581<br>soyoung.kim@intelliansys.co.kr</div>
+        </div>
+        <div class="person">
+          <div class="role">총괄 PM · 인텔리안 상무</div>
+          <div class="name">이광사 상무</div>
+          <div class="contact">010-6566-1866<br>Kwangsa.lee@intelliansys.co.kr</div>
+        </div>
+        <div class="person">
+          <div class="role">IT Consultant · 인텔리안 DS</div>
+          <div class="name">박희찬 팀장 <span class="star">⭐</span></div>
+          <div class="contact">010-6648-8815<br>huichan.park@intelliansys.co.kr</div>
+        </div>
+        <div class="person">
+          <div class="role">책임매니저 · 인텔리안 DS</div>
+          <div class="name">김기동 책임매니저 <span class="star">⭐</span></div>
+          <div class="contact">010-3299-3179<br>kidong.kim@intelliansys.co.kr</div>
+        </div>
+        <div class="person">
+          <div class="role">매니저 · 인텔리안 DS</div>
+          <div class="name">홍미희 매니저 <span class="star">⭐</span></div>
+          <div class="contact">010-3806-7364<br>mihee.hong@intelliansys.co.kr</div>
+        </div>
+        <div class="person">
+          <div class="role">매니저 · 인텔리안 DS</div>
+          <div class="name">정효원 매니저 <span class="star">⭐</span></div>
+          <div class="contact">010-6285-4922<br>hyowon.jeong@intelliansys.co.kr</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <div class="quote">
+        "저들이 짜준 콘텐츠들이 좀 재미없어서 +@로 몇 가지 더 비주얼 주류의 우리만의 장점을 부각하는 콘텐츠 기획을 좀 내밀어서 팀장님께 한번 의견 물어보거나 아이템을 바꾸는 것도 얘기해보면 좋을 것 같아."
+      </div>
+      <div class="author">— Xiu 9370 · 2026-05-21 00:47</div>
+    </div>
+
+  </main>
+
+  <footer>
+    일월(ilwall) 팀 · LH 한국토지주택공사 전자게시판 콘텐츠 제작 및 운영 용역 (2026~2028)<br>
+    본 사이트는 일월팀 내부 공유용으로 작성되었으며, 외부 공개를 위해서는 인텔리안시스템즈와 LH의 사전 협의가 필요합니다.<br>
+    <small>Last updated: 2026-05-21 · <a href="https://github.com/cununa/managing_2026" target="_blank">GitHub Repo</a></small>
+  </footer>
+
+</body>
+</html>

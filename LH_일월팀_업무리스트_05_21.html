@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LH 일월팀 워크 To-Do | 2026-05-21</title>
+<style>
+  :root {
+    --lh-blue: #0066B3;
+    --lh-green: #8DC63F;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1a2332;
+    --text-soft: #5a6677;
+    --border: #e3e8ef;
+    --red: #e53935;
+    --yellow: #f9a825;
+    --orange: #fb8c00;
+    --green: #43a047;
+    --gray: #90a4ae;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  header {
+    background: linear-gradient(135deg, var(--lh-blue) 0%, #004a8a 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(0,102,179,0.18);
+  }
+  header h1 { font-size: 28px; margin-bottom: 8px; font-weight: 800; }
+  header p { opacity: 0.92; font-size: 15px; }
+  .dday {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-top: 16px;
+    font-size: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .dday .num { color: #ffd54f; font-size: 18px; font-weight: 800; }
+
+  /* progress */
+  .progress-wrap {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .progress-wrap h2 { font-size: 15px; color: var(--text-soft); margin-bottom: 12px; font-weight: 600; }
+  .progress-bar { background: var(--border); height: 10px; border-radius: 999px; overflow: hidden; position: relative; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--lh-blue), var(--lh-green));
+    border-radius: 999px;
+    transition: width 0.6s;
+  }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-soft); margin-top: 8px; }
+
+  /* stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .stat .label { font-size: 13px; color: var(--text-soft); margin-bottom: 6px; }
+  .stat .value { font-size: 26px; font-weight: 800; color: var(--lh-blue); }
+  .stat .sub { font-size: 12px; color: var(--text-soft); margin-top: 4px; }
+
+  /* sections */
+  section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+  }
+  section h2 .icon { width: 6px; height: 24px; background: var(--lh-blue); border-radius: 3px; }
+
+  /* priority groups */
+  .priority-group { margin-bottom: 24px; }
+  .priority-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .priority-header .left { display: flex; align-items: center; gap: 12px; }
+  .priority-header .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: white;
+  }
+  .priority-header .deadline { font-size: 13px; font-weight: 600; opacity: 0.92; }
+
+  .p0 { background: linear-gradient(90deg, #ffebee, #ffcdd2); color: #b71c1c; }
+  .p0 .badge { color: var(--red); }
+  .p1 { background: linear-gradient(90deg, #fff8e1, #ffe082); color: #f57c00; }
+  .p1 .badge { color: var(--yellow); }
+  .p2 { background: linear-gradient(90deg, #fff3e0, #ffcc80); color: #e65100; }
+  .p2 .badge { color: var(--orange); }
+  .p3 { background: linear-gradient(90deg, #e8f5e9, #c8e6c9); color: #2e7d32; }
+  .p3 .badge { color: var(--green); }
+
+  .tasks { display: flex; flex-direction: column; gap: 10px; }
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #fafbfc;
+    border-radius: 10px;
+    border-left: 4px solid var(--border);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .task:hover { background: #f0f4f8; transform: translateX(2px); }
+  .task.done { opacity: 0.5; }
+  .task.done .task-title { text-decoration: line-through; }
+  .task input[type="checkbox"] {
+    width: 20px; height: 20px;
+    accent-color: var(--lh-blue);
+    margin-top: 2px;
+    cursor: pointer;
+  }
+  .task-body { flex: 1; }
+  .task-title { font-weight: 600; margin-bottom: 4px; }
+  .task-meta { font-size: 13px; color: var(--text-soft); display: flex; gap: 12px; flex-wrap: wrap; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--border);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+  .tag.exists { background: #e3f2fd; color: var(--lh-blue); }
+  .tag.new { background: #fce4ec; color: #c2185b; }
+
+  /* table */
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: #f8fafc; font-weight: 700; color: var(--text-soft); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+  tr:hover td { background: #fafbfc; }
+  .status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .status-ok { background: #e8f5e9; color: var(--green); }
+  .status-pending { background: #fff8e1; color: #f57c00; }
+  .status-missing { background: #ffebee; color: var(--red); }
+
+  /* alerts */
+  .alert {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border-left: 4px solid;
+    font-size: 14px;
+  }
+  .alert-red { background: #ffebee; border-color: var(--red); color: #b71c1c; }
+  .alert-yellow { background: #fff8e1; border-color: var(--yellow); color: #f57c00; }
+  .alert-blue { background: #e3f2fd; border-color: var(--lh-blue); color: #01579b; }
+  .alert strong { font-weight: 700; }
+
+  /* CEO room */
+  .ceo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+  .ceo-card {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+  }
+  .ceo-card h3 { font-size: 14px; color: var(--text-soft); margin-bottom: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  .ceo-card ul { list-style: none; }
+  .ceo-card li { padding: 6px 0; font-size: 14px; }
+  .ceo-card li strong { color: var(--lh-blue); }
+
+  .visual-screen {
+    background: linear-gradient(135deg, #ff9800, #ff6f00);
+    aspect-ratio: 16 / 3;
+    border-radius: 8px;
+    margin: 16px 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .visual-screen::before, .visual-screen::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: rgba(0,0,0,0.4);
+  }
+  .visual-screen::before { left: 33.33%; }
+  .visual-screen::after { left: 66.66%; }
+  .visual-screen .label {
+    position: absolute;
+    top: 8px; left: 12px;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .visual-screen .dim {
+    position: absolute;
+    bottom: 8px; right: 12px;
+    color: white;
+    font-weight: 800;
+    font-size: 15px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  /* contact */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .contact-card {
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border-left: 3px solid var(--lh-blue);
+  }
+  .contact-card .role { font-size: 11px; color: var(--text-soft); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
+  .contact-card .name { font-weight: 700; margin: 4px 0; }
+  .contact-card .info { font-size: 13px; color: var(--text-soft); }
+
+  footer { text-align: center; padding: 24px; color: var(--text-soft); font-size: 13px; }
+
+  @media (max-width: 768px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .ceo-grid { grid-template-columns: 1fr; }
+    header { padding: 24px 20px; }
+    section { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🎯 LH 일월팀 워크 To-Do</h1>
+    <p>LH 한국토지주택공사 전자게시판 콘텐츠 제작 및 운영 용역 · 6월 첫 달 크리에이티브 7건</p>
+    <div class="dday">D-Day: 2026-06-01 정상 운영 개시 <span class="num">D-11</span></div>
+  </header>
+
+  <!-- 진척률 -->
+  <div class="progress-wrap">
+    <h2>전체 진척률</h2>
+    <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+    <div class="progress-meta">
+      <span>이미지 시안 5/7 완료 · 영상화 0/7 · 신규 2건 미착수</span>
+      <span><strong>60%</strong></span>
+    </div>
+  </div>
+
+  <!-- 핵심 지표 -->
+  <div class="stats">
+    <div class="stat"><div class="label">크리에이티브 콘텐츠</div><div class="value">7</div><div class="sub">건 (이미지 5 + 신규 2)</div></div>
+    <div class="stat"><div class="label">D-Day까지</div><div class="value">11</div><div class="sub">일 남음</div></div>
+    <div class="stat"><div class="label">22일 마감 약속</div><div class="value">3</div><div class="sub">건 (영상 시안)</div></div>
+    <div class="stat"><div class="label">월 운영 분량</div><div class="value">20<span style="font-size:16px">+</span></div><div class="sub">건/월 × 24개월</div></div>
+  </div>
+
+  <!-- 긴급 알림 -->
+  <section>
+    <h2><span class="icon"></span>🔥 오늘 당장 확인할 3가지</h2>
+    <div class="alert" style="background:#e8f5e9; border-left:4px solid #43a047; color:#1b5e20;">
+      <strong>✅ 1. 7번째 크리에이티브 콘텐츠 — 해결</strong><br>
+      <span style="text-decoration:line-through; opacity:0.6">PDF 상엔 7건인데 표에는 6건만 있음.</span><br>
+      <strong>→ 결정 (2026-05-21):</strong> 7번째 = <strong>사장님실 멀티비전 미디어아트</strong>로 통합.
+    </div>
+    <div class="alert" style="background:#e8f5e9; border-left:4px solid #43a047; color:#1b5e20;">
+      <strong>✅ 2. 사장님실 송출 방식 — 해결</strong><br>
+      사장님실 콘텐츠 = 크리에이티브 7번째와 통합. <strong>5760×1080(3대 통합) 우선 작업</strong>, 개별 1920×1080 백업 동시 출력.
+    </div>
+    <div class="alert alert-blue">
+      <strong>🟡 3. AI 숏츠 톤 레퍼런스 — 진행 중</strong><br>
+      PM 의존 X. <strong>일월팀이 직접 리서치하여 정의</strong>. 별도 파일: <code>LH_AI숏츠레퍼런스리서치_05_21.md</code>
+    </div>
+  </section>
+
+  <!-- 우선순위 워크 -->
+  <section>
+    <h2><span class="icon"></span>📋 우선순위별 워크 To-Do</h2>
+
+    <!-- P0 -->
+    <div class="priority-group">
+      <div class="priority-header p0">
+        <div class="left">
+          <span class="badge">🔴 P0</span>
+          <span>5/22(D-10)까지 — PM에게 약속한 마감</span>
+        </div>
+        <span class="deadline">⏰ 1일 남음</span>
+      </div>
+      <div class="tasks">
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">갓생루틴 1화 — "오늘부터 하나만 시작해보기"</div>
+            <div class="task-meta">
+              <span class="tag exists">이미지 시안 있음</span>
+              <span>AI 숏츠 영상 시안 1차 공유</span>
+            </div>
+          </div>
+        </label>
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">워크루틴 1화 — "사이드 퀘스트"</div>
+            <div class="task-meta">
+              <span class="tag exists">이미지 시안 있음</span>
+              <span>게임형 비주얼 살린 숏츠 영상 시안</span>
+            </div>
+          </div>
+        </label>
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">LH 플레이스 1호 — "혼자보다 같이, 그게 LH니까"</div>
+            <div class="task-meta">
+              <span class="tag exists">이미지 시안 있음</span>
+              <span>따뜻한 톤 숏츠 영상 시안</span>
+            </div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- P1 -->
+    <div class="priority-group">
+      <div class="priority-header p1">
+        <div class="left">
+          <span class="badge">🟡 P1</span>
+          <span>5/24(D-8)까지 — 6월 콘텐츠 컨펌 마감</span>
+        </div>
+        <span class="deadline">⏰ 3일 남음</span>
+      </div>
+      <div class="tasks">
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">갓생루틴 2화 — "MZ 트렌드 능력고사"</div>
+            <div class="task-meta">
+              <span class="tag exists">이미지 시안 있음</span>
+              <span>시험지 UI 활용 숏츠 영상 시안</span>
+            </div>
+          </div>
+        </label>
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">워크루틴 2화 — "AI 직무 꿀팁"</div>
+            <div class="task-meta">
+              <span class="tag exists">이미지 시안 있음</span>
+              <span>AI 챗봇 캐릭터 활용 숏츠 영상 시안</span>
+            </div>
+          </div>
+        </label>
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">P0 3건 수정 / 2차 영상본</div>
+            <div class="task-meta"><span>1차 피드백 반영 후 재제작</span></div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="priority-group">
+      <div class="priority-header p2">
+        <div class="left">
+          <span class="badge">🟠 P2</span>
+          <span>5/28(D-4)까지 — 시운전 시작 전</span>
+        </div>
+        <span class="deadline">⏰ 7일 남음</span>
+      </div>
+      <div class="tasks">
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">LH 플레이스 2호 — 밸런스게임</div>
+            <div class="task-meta">
+              <span class="tag new">시안 없음 (신규)</span>
+              <span>ex. 야근 없는 팀 vs 성과급 2배 · 시안 + 영상</span>
+            </div>
+          </div>
+        </label>
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">🏢 사장님실 멀티비전 미디어아트 (= 7번째 크리에이티브)</div>
+            <div class="task-meta">
+              <span class="tag new">시안 없음 (신규)</span>
+              <span style="color:var(--lh-blue); font-weight:600;">5760 × 1080 (16:3) · 15~30초 무한 루프</span>
+              <span>"About LH — 든든한 파트너" 헤드라인과 호흡</span>
+            </div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="priority-group">
+      <div class="priority-header p3">
+        <div class="left">
+          <span class="badge">🟢 P3</span>
+          <span>6/1 이후 적용 가능</span>
+        </div>
+        <span class="deadline">⏰ 11일+ 남음</span>
+      </div>
+      <div class="tasks">
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">엘리베이터용 분할 레이아웃 개발 시안</div>
+            <div class="task-meta"><span>PDF p.21 명시 — 컨펌 일정에 따라 6월 오픈 후 적용 가능</span></div>
+          </div>
+        </label>
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">50인치 로비 및 사무동 레이아웃 시안</div>
+            <div class="task-meta"><span>웹 분할 레이아웃 개발 필요</span></div>
+          </div>
+        </label>
+        <label class="task">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="task-title">7월 콘텐츠 사전 기획</div>
+            <div class="task-meta"><span>시즌 특화 (여름 본격)</span></div>
+          </div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 콘텐츠 상태 매트릭스 -->
+  <section>
+    <h2><span class="icon"></span>📦 크리에이티브 7건 상태 매트릭스</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>카테고리</th><th>콘텐츠명</th><th>시안 상태</th><th>PDF 상태</th><th>영상화</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>자기개발</td><td>갓생루틴 1화 — 오늘부터 하나만 시작해보기</td><td><span class="status-pill status-ok">이미지 있음</span></td><td>완료[컨펌필요]</td><td><span class="status-pill status-pending">필요</span></td></tr>
+        <tr><td>2</td><td>자기개발</td><td>갓생루틴 2화 — MZ 트렌드 능력고사</td><td><span class="status-pill status-ok">이미지 있음</span></td><td>검토중</td><td><span class="status-pill status-pending">필요</span></td></tr>
+        <tr><td>3</td><td>워크루틴</td><td>워크루틴 1화 — 사이드 퀘스트</td><td><span class="status-pill status-ok">이미지 있음</span></td><td>완료[컨펌필요]</td><td><span class="status-pill status-pending">필요</span></td></tr>
+        <tr><td>4</td><td>워크루틴</td><td>워크루틴 2화 — AI 직무 꿀팁</td><td><span class="status-pill status-ok">이미지 있음</span></td><td>검토중</td><td><span class="status-pill status-pending">필요</span></td></tr>
+        <tr><td>5</td><td>사내소통</td><td>LH 플레이스 1호 — 혼자보다 같이</td><td><span class="status-pill status-ok">이미지 있음</span></td><td>완료[컨펌필요]</td><td><span class="status-pill status-pending">필요</span></td></tr>
+        <tr><td>6</td><td>사내소통</td><td>LH 플레이스 2호 — 밸런스게임</td><td><span class="status-pill status-missing">없음</span></td><td>검토중</td><td><span class="status-pill status-missing">신규</span></td></tr>
+        <tr style="background:#fff8e1"><td>7</td><td>🏢 사장님실</td><td><strong>사장님실 멀티비전 미디어아트</strong> (5/21 결정)</td><td><span class="status-pill status-missing">없음</span></td><td>신규 기획</td><td><span class="status-pill status-missing">신규</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 사장님실 -->
+  <section>
+    <h2><span class="icon"></span>🏢 사장님실 콘텐츠 가이드</h2>
+
+    <div class="visual-screen">
+      <span class="label">About LH — 멀티비전 가로 3대 통합 추정</span>
+      <span class="dim">5760 × 1080 (16:3)</span>
+    </div>
+
+    <div class="ceo-grid">
+      <div class="ceo-card">
+        <h3>📍 설치 환경</h3>
+        <ul>
+          <li><strong>위치</strong>: 본사 19층 사장실 접견실</li>
+          <li><strong>장비</strong>: 멀티비전 4대</li>
+          <li><strong>송출</strong>: USB 콘텐츠 (외부 인터넷망 X)</li>
+          <li><strong>구성</strong>: 가로 일렬 3대 + 추가 1대 추정</li>
+          <li><strong>헤드라인</strong>: "About LH — 든든한 파트너"</li>
+        </ul>
+      </div>
+      <div class="ceo-card">
+        <h3>🎬 제작 사양</h3>
+        <ul>
+          <li><strong>포맷</strong>: MP4 (H.264 / HEVC)</li>
+          <li><strong>프레임</strong>: 30fps</li>
+          <li><strong>길이</strong>: 15~30초 무한 루프</li>
+          <li><strong>세이프존</strong>: 상하좌우 5%</li>
+          <li><strong>베젤 주의</strong>: 1/2/3 경계선에 핵심 요소 X</li>
+        </ul>
+      </div>
+    </div>
+
+    <table style="margin-top: 20px">
+      <thead>
+        <tr><th>옵션</th><th>패널 구성</th><th>작업 해상도</th><th>비율</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr style="background:#e3f2fd"><td><strong>A ⭐</strong></td><td>3대 통합</td><td><strong>5760 × 1080</strong></td><td>16:3</td><td>사진상 LH 로고가 3대에 펼쳐짐 → 가장 유력</td></tr>
+        <tr><td>B</td><td>3대 통합 (4K)</td><td>11520 × 2160</td><td>16:3</td><td>고해상도</td></tr>
+        <tr><td>C</td><td>4대 통합</td><td>7680 × 1080</td><td>64:9</td><td>4대 모두 사용 시</td></tr>
+        <tr><td>D</td><td>개별 (현재 샘플)</td><td>1920 × 1080 ×3</td><td>16:9</td><td>현 mp4 = FHD 단일</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 핵심 메시지 -->
+  <section>
+    <h2><span class="icon"></span>💬 PM 핵심 메시지 (방향성)</h2>
+    <div class="alert alert-blue">
+      "지금 주신 것들은 약간 이미지나 인포그래픽 형태인데, <strong>AI 같은 것으로 숏츠 형태도 좀 필요</strong>할 것으로 보입니다."<br>
+      <span style="font-size:12px;opacity:0.7">→ 6월 오픈에는 영상 형태가 메인. 정적 이미지에서 동영상으로 전환 필요.</span>
+    </div>
+    <div class="alert alert-yellow">
+      <strong>일월팀 약속:</strong> "22일까지 일부 영상 제작하여 공유드리겠습니다."<br>
+      <span style="font-size:12px;opacity:0.7">→ P0 3건 영상 시안이 이 약속에 해당.</span>
+    </div>
+  </section>
+
+  <!-- 연락처 -->
+  <section>
+    <h2><span class="icon"></span>📞 담당자 연락처</h2>
+    <p style="color:var(--text-soft); font-size:13px; margin-bottom:16px;">
+      <strong>㈜인텔리안시스템즈 DS(디지털사이니지)사업부</strong> · 대표 02-2015-1600 / F 02-517-3687<br>
+      06053 서울시 강남구 언주로 709 송암빌딩 14층(논현동)
+    </p>
+
+    <h3 style="font-size:14px; color:var(--text-soft); margin:20px 0 10px; font-weight:700; letter-spacing:0.4px;">
+      ⭐ 명함 수령 (인텔리안 DS사업부, 6명)
+    </h3>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="role">팀장 · DS사업부 / MEDIA밈</div>
+        <div class="name">정재학 팀장 <span style="color:var(--lh-blue); font-size:11px;">[콘텐츠 PL]</span></div>
+        <div class="info">M 010-7208-2519<br>jaehak.jung@intelliansys.co.kr<br><span style="font-size:11px; opacity:0.7;">월간 계획·디자인·모션·검수</span></div>
+      </div>
+      <div class="contact-card">
+        <div class="role">IT Consultant 팀장 · DS사업부</div>
+        <div class="name">박희찬 팀장</div>
+        <div class="info">M 010-6648-8815<br>huichan.park@intelliansys.co.kr<br><span style="font-size:11px; opacity:0.7;">IT 컨설팅 / 시스템</span></div>
+      </div>
+      <div class="contact-card">
+        <div class="role">책임매니저 · DS사업부</div>
+        <div class="name">김기동 책임매니저</div>
+        <div class="info">M 010-3299-3179<br>kidong.kim@intelliansys.co.kr<br><span style="font-size:11px; opacity:0.7;">시니어 책임자</span></div>
+      </div>
+      <div class="contact-card">
+        <div class="role">매니저 · DS사업부 / MEDIA밈</div>
+        <div class="name">김소영 매니저 <span style="color:var(--lh-blue); font-size:11px;">[QA·기획]</span></div>
+        <div class="info">M 010-3303-4581<br>soyoung.kim@intelliansys.co.kr<br><span style="font-size:11px; opacity:0.7;">오탈자·저작권·해상도·승인이력</span></div>
+      </div>
+      <div class="contact-card">
+        <div class="role">매니저 · DS사업부</div>
+        <div class="name">홍미희 매니저</div>
+        <div class="info">M 010-3806-7364<br>mihee.hong@intelliansys.co.kr</div>
+      </div>
+      <div class="contact-card">
+        <div class="role">매니저 · DS사업부</div>
+        <div class="name">정효원 매니저</div>
+        <div class="info">M 010-6285-4922<br>hyowon.jeong@intelliansys.co.kr</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px; color:var(--text-soft); margin:24px 0 10px; font-weight:700; letter-spacing:0.4px;">
+      📄 PDF 기재 (명함 미수령 — 일부)
+    </h3>
+    <div class="contact-grid">
+      <div class="contact-card" style="border-left-color:#f57c00;">
+        <div class="role">총괄 PM · 상무</div>
+        <div class="name">이광사 상무</div>
+        <div class="info">M 010-6566-1866<br>Kwangsa.lee@intelliansys.co.kr<br><span style="font-size:11px; opacity:0.7;">일정·범위·품질·산출물·리스크</span></div>
+      </div>
+      <div class="contact-card" style="border-left-color:#f57c00;">
+        <div class="role">운영 PL · 책임</div>
+        <div class="name">성희준 책임</div>
+        <div class="info">CMS 운영·편성·송출·보고</div>
+      </div>
+      <div class="contact-card" style="border-left-color:#f57c00;">
+        <div class="role">유지보수 · 매니저</div>
+        <div class="name">조충현 매니저</div>
+        <div class="info">장비 점검·장애 접수·복구</div>
+      </div>
+      <div class="contact-card" style="border-left-color:#f57c00;">
+        <div class="role">기술지원 · 책임</div>
+        <div class="name">박명호 책임</div>
+        <div class="info">네트워크·셋탑·CMS·원격제어</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px; color:var(--text-soft); margin:24px 0 10px; font-weight:700; letter-spacing:0.4px;">
+      🏢 LH 측 담당자
+    </h3>
+    <div class="contact-grid">
+      <div class="contact-card" style="border-left-color:#43a047;">
+        <div class="role">LH 본사 (진주 충의로 19)</div>
+        <div class="name">정재훈 차장</div>
+        <div class="info">방송실 (지하1층 서버실)<br><span style="font-size:11px; opacity:0.7;">본사 225대 총괄 담당</span></div>
+      </div>
+      <div class="contact-card" style="border-left-color:#43a047;">
+        <div class="role">15개 지역·특별본부</div>
+        <div class="name">각 본부별 담당자 14명</div>
+        <div class="info"><span style="font-size:11px; opacity:0.7;">상세 명단: 착수보고서 p.7 참조</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    작성: 일월(ilwall) 팀 · 2026-05-21 · LH 전자게시판 콘텐츠 운영 용역 (인텔리안시스템즈)
+  </footer>
+
+</div>
+
+<script>
+  // 체크박스 토글 시 done 클래스 토글
+  document.querySelectorAll('.task input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', e => {
+      e.target.closest('.task').classList.toggle('done', e.target.checked);
+      updateProgress();
+    });
+  });
+
+  function updateProgress() {
+    const total = document.querySelectorAll('.task input[type=checkbox]').length;
+    const done = document.querySelectorAll('.task input[type=checkbox]:checked').length;
+    const pct = Math.round((done / total) * 100);
+    // 보조 표시 - 진척률 바는 그대로 둠 (전체 프로젝트 진척률)
+  }
+</script>
+</body>
+</html>
