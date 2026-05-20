@@ -29,19 +29,19 @@
   .alert .icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; font-size: 14px; }
   .alert .body { font-size: 14px; line-height: 1.7; }
   .alert .body strong { color: var(--white); display: block; margin-bottom: 4px; }
-  .alert-ok { background: rgba(95,224,164,0.06); border-color: rgba(95,224,164,0.3); color: var(--gray-400); }
-  .alert-ok .icon { background: var(--green); color: var(--black); }
-  .alert-progress { background: rgba(106,60,255,0.06); border-color: rgba(106,60,255,0.3); color: var(--gray-400); }
-  .alert-progress .icon { background: var(--violet); color: var(--white); }
+  .alert-ok { background: rgba(43,181,114,0.06); border-color: rgba(43,181,114,0.3); color: var(--text-soft); }
+  .alert-ok .icon { background: var(--green); color: #FFFFFF; }
+  .alert-progress { background: var(--violet-soft); border-color: var(--violet-line); color: var(--text-soft); }
+  .alert-progress .icon { background: var(--violet); color: #FFFFFF; }
 
   .priority-block { margin-bottom: 24px; }
   .priority-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: var(--gray-100); border: 1px solid var(--gray-200); border-bottom: none; border-radius: 14px 14px 0 0; }
   .priority-head .left { display: flex; align-items: center; gap: 12px; }
   .priority-head .pri-chip { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 100px; letter-spacing: 0.1em; }
-  .pri-chip.p0 { background: var(--red); color: var(--black); }
-  .pri-chip.p1 { background: var(--yellow); color: var(--black); }
-  .pri-chip.p2 { background: rgba(255,107,107,0.5); color: var(--white); }
-  .pri-chip.p3 { background: var(--green); color: var(--black); }
+  .pri-chip.p0 { background: var(--red); color: #FFFFFF; }
+  .pri-chip.p1 { background: var(--yellow); color: #FFFFFF; }
+  .pri-chip.p2 { background: rgba(232,75,90,0.7); color: #FFFFFF; }
+  .pri-chip.p3 { background: var(--green); color: #FFFFFF; }
   .priority-head .title { font-size: 14px; color: var(--white); font-weight: 600; }
   .priority-head .deadline { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gray-400); letter-spacing: 0.1em; }
   .priority-tasks { background: var(--gray-100); border: 1px solid var(--gray-200); border-top: none; border-radius: 0 0 14px 14px; padding: 8px; }
@@ -66,10 +66,10 @@
   .ceo-info li strong { color: var(--white); font-weight: 600; }
 
   .visual-multi { margin-top: 24px; height: 120px; background: linear-gradient(135deg, var(--violet), var(--blue)); border-radius: 12px; display: flex; gap: 3px; padding: 3px; position: relative; }
-  .visual-multi .v-panel { flex: 1; background: linear-gradient(135deg, #2d1a4d, #1a1230); border-radius: 8px; position: relative; }
-  .visual-multi .v-label { position: absolute; bottom: 12px; right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(244,246,255,0.9); letter-spacing: 0.15em; }
+  .visual-multi .v-panel { flex: 1; background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05)); border-radius: 8px; position: relative; }
+  .visual-multi .v-label { position: absolute; bottom: 12px; right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FFFFFF; letter-spacing: 0.15em; }
 
-  .direction-box { background: linear-gradient(135deg, var(--gray-100) 0%, rgba(106,60,255,0.1) 100%); border: 1px solid var(--gray-200); border-radius: 16px; padding: 28px 32px; margin-bottom: 16px; }
+  .direction-box { background: linear-gradient(135deg, var(--surface) 0%, var(--violet-soft) 100%); border: 1px solid var(--border); border-radius: 16px; padding: 28px 32px; margin-bottom: 16px; }
   .direction-box .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--violet); letter-spacing: 0.2em; margin-bottom: 12px; text-transform: uppercase; }
   .direction-box p { font-size: 15px; color: var(--white); line-height: 1.7; }
 
@@ -86,14 +86,20 @@
 <nav class="nav">
   <div class="nav-inner">
     <a class="brand-logo" href="index.html">
-      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--white)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
+      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--text)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
       <span class="divider"></span>
       <span class="tag">LH Project Hub</span>
     </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="LH_업무리스트_v2_05_21.html" class="active">업무</a>
-      <a href="LH_+@콘텐츠기획제안_웹형_05_21.html">기획 제안</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="LH_업무리스트_v2_05_21.html" class="active">업무</a>
+        <a href="LH_+@콘텐츠기획제안_웹형_05_21.html">기획 제안</a>
+      </div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </div>
   </div>
 </nav>
@@ -107,7 +113,7 @@
 
     <h1 class="display">
       업무 리스트<br>
-      <span style="background: linear-gradient(120deg, var(--violet) 0%, var(--blue) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">6월 1일 D-Day까지</span>
+      <span style="background: var(--grad-text-strong); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">6월 1일 D-Day까지</span>
     </h1>
 
     <p class="lead">
@@ -377,7 +383,7 @@
       </div>
     </div>
 
-    <h3 style="font-size:18px; margin: 40px 0 12px; color:var(--white);">사이즈 옵션</h3>
+    <h3 style="font-size:18px; margin: 40px 0 12px; color:var(--text);">사이즈 옵션</h3>
     <table class="table">
       <thead>
         <tr><th>Option</th><th>Setup</th><th>Resolution</th><th>Ratio</th><th>Note</th></tr>
@@ -395,7 +401,7 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-logo">
-      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--white)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
+      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--text)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
     </div>
     <p>
       ILWALL × INTELLIAN SYSTEMS · LH KOREA LAND & HOUSING CORP.<br>
@@ -404,6 +410,7 @@
   </div>
 </footer>
 
+<script src="assets/theme.js"></script>
 <script>
   document.querySelectorAll('.task-item input[type=checkbox]').forEach(cb => {
     cb.addEventListener('change', e => {

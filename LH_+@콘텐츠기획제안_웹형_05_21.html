@@ -24,8 +24,8 @@
   .series-list { display: flex; flex-direction: column; gap: 20px; }
   .series { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1fr 1.2fr; transition: all 0.3s; }
   .series:hover { border-color: var(--violet); transform: translateY(-2px); }
-  .series-visual { min-height: 360px; position: relative; overflow: hidden; background: var(--black); }
-  .series-visual::before { content: attr(data-num); position: absolute; top: 24px; left: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gray-400); letter-spacing: 0.3em; z-index: 3; }
+  .series-visual { min-height: 360px; position: relative; overflow: hidden; background: #050609; }
+  .series-visual::before { content: attr(data-num); position: absolute; top: 24px; left: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A8E9B; letter-spacing: 0.3em; z-index: 3; }
   .series-body { padding: 40px 48px; display: flex; flex-direction: column; justify-content: center; }
   .series-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--violet); letter-spacing: 0.2em; margin-bottom: 10px; text-transform: uppercase; }
   .series h3 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 12px; }
@@ -82,7 +82,7 @@
   .str-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .str-card { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 16px; padding: 28px; transition: all 0.3s; }
   .str-card:hover { border-color: var(--violet); transform: translateY(-4px); }
-  .str-card .icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--violet), var(--blue)); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+  .str-card .icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--violet), var(--blue)); display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 20px; font-weight: 700; margin-bottom: 16px; }
   .str-card h4 { font-size: 18px; margin-bottom: 8px; }
   .str-card .map { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--violet); margin-bottom: 12px; letter-spacing: 0.1em; }
   .str-card p { font-size: 13px; color: var(--gray-400); line-height: 1.7; }
@@ -103,10 +103,10 @@
   .next-card ul { list-style: none; color: var(--gray-400); font-size: 13px; line-height: 1.9; }
   .next-card li::before { content: '— '; color: var(--violet); }
 
-  .closing { background: linear-gradient(135deg, var(--gray-100) 0%, rgba(106,60,255,0.15) 100%); border: 1px solid var(--gray-200); border-radius: 24px; padding: 80px 56px; text-align: center; position: relative; overflow: hidden; }
-  .closing::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(106,60,255,0.18), transparent 70%); }
-  .closing h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.3; margin-bottom: 24px; background: linear-gradient(120deg, #FFFFFF 0%, var(--violet) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; position: relative; z-index: 1; }
-  .closing p { font-size: 16px; color: var(--gray-400); max-width: 640px; margin: 0 auto; line-height: 1.75; position: relative; z-index: 1; }
+  .closing { background: linear-gradient(135deg, var(--surface) 0%, var(--violet-soft) 100%); border: 1px solid var(--border); border-radius: 24px; padding: 80px 56px; text-align: center; position: relative; overflow: hidden; }
+  .closing::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(106,60,255,0.12), transparent 70%); }
+  .closing h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.3; margin-bottom: 24px; background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; position: relative; z-index: 1; }
+  .closing p { font-size: 16px; color: var(--text-soft); max-width: 640px; margin: 0 auto; line-height: 1.75; position: relative; z-index: 1; }
 
   @media (max-width: 900px) {
     .series { grid-template-columns: 1fr; }
@@ -125,14 +125,20 @@
 <nav class="nav">
   <div class="nav-inner">
     <a class="brand-logo" href="index.html">
-      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--white)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
+      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--text)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
       <span class="divider"></span>
       <span class="tag">LH Project Hub</span>
     </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="LH_업무리스트_v2_05_21.html">업무</a>
-      <a href="LH_+@콘텐츠기획제안_웹형_05_21.html" class="active">기획 제안</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="LH_업무리스트_v2_05_21.html">업무</a>
+        <a href="LH_+@콘텐츠기획제안_웹형_05_21.html" class="active">기획 제안</a>
+      </div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </div>
   </div>
 </nav>
@@ -146,11 +152,11 @@
 
     <h1 class="display">
       카드뉴스 너머,<br>
-      24개월 갈 <span style="background: linear-gradient(120deg, var(--violet) 0%, var(--blue) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">시그니처 시리즈</span>
+      24개월 갈 <span style="background: var(--grad-text-strong); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">시그니처 시리즈</span>
     </h1>
 
     <p class="lead">
-      기존 6월 7건의 콘텐츠는 그대로 유지합니다. 그 위에 일월(ILWALL)이 보유한 시네마틱 연출 · AI 영상 · 3D 모션 · Cinemagraph 역량을 부각하는 <strong style="color:var(--white)">+@ 시그니처 콘텐츠 5종</strong>을 단계적으로 도입하자는 제안입니다.
+      기존 6월 7건의 콘텐츠는 그대로 유지합니다. 그 위에 일월(ILWALL)이 보유한 시네마틱 연출 · AI 영상 · 3D 모션 · Cinemagraph 역량을 부각하는 <strong style="color:var(--text)">+@ 시그니처 콘텐츠 5종</strong>을 단계적으로 도입하자는 제안입니다.
     </p>
 
     <div class="meta-row">
@@ -482,7 +488,7 @@
       </details>
       <details class="faq">
         <summary>착수 일정 빠듯한데 부담 아닌가?</summary>
-        <div class="answer">6월 1일 오픈 후 단계적 적용. 7월부터 1편씩 도입. <strong style="color:var(--white)">착수 시점에는 영향 0</strong>. 본 제안은 "지금 결정만 받고, 실제 작업은 6월 이후"입니다.</div>
+        <div class="answer">6월 1일 오픈 후 단계적 적용. 7월부터 1편씩 도입. <strong style="color:var(--text)">착수 시점에는 영향 0</strong>. 본 제안은 "지금 결정만 받고, 실제 작업은 6월 이후"입니다.</div>
       </details>
       <details class="faq">
         <summary>AI 영상 품질이 보장되나?</summary>
@@ -550,7 +556,7 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-logo">
-      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--white)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
+      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--text)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
     </div>
     <p>
       ILWALL × INTELLIAN SYSTEMS · LH KOREA LAND & HOUSING CORP.<br>
@@ -559,5 +565,6 @@
   </div>
 </footer>
 
+<script src="assets/theme.js"></script>
 </body>
 </html>
