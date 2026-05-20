@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>업무 리스트 · ILWALL × LH</title>
+<meta name="description" content="일월(ILWALL) 팀 업무 To-Do · 6월 1일 D-Day 까지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ilwall.css">
+<style>
+  .progress-card { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 20px; padding: 32px 40px; margin-top: 48px; }
+  .progress-card .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gray-400); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; }
+  .progress-bar { height: 6px; background: var(--gray-200); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--violet), var(--blue)); border-radius: 100px; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--gray-400); margin-top: 12px; }
+  .progress-meta strong { color: var(--white); font-family: 'JetBrains Mono', monospace; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); margin-top: 32px; }
+  .stat-cell { padding: 24px 28px; border-right: 1px solid var(--gray-200); }
+  .stat-cell:last-child { border-right: none; }
+  .stat-cell .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--gray-400); letter-spacing: 0.18em; text-transform: uppercase; }
+  .stat-cell .value { font-size: 28px; font-weight: 800; color: var(--white); margin-top: 8px; letter-spacing: -0.03em; }
+  .stat-cell .value.violet { color: var(--violet); }
+
+  .alerts { display: flex; flex-direction: column; gap: 12px; }
+  .alert { padding: 20px 24px; border-radius: 14px; border: 1px solid; display: flex; gap: 16px; align-items: flex-start; }
+  .alert .icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; font-size: 14px; }
+  .alert .body { font-size: 14px; line-height: 1.7; }
+  .alert .body strong { color: var(--white); display: block; margin-bottom: 4px; }
+  .alert-ok { background: rgba(95,224,164,0.06); border-color: rgba(95,224,164,0.3); color: var(--gray-400); }
+  .alert-ok .icon { background: var(--green); color: var(--black); }
+  .alert-progress { background: rgba(106,60,255,0.06); border-color: rgba(106,60,255,0.3); color: var(--gray-400); }
+  .alert-progress .icon { background: var(--violet); color: var(--white); }
+
+  .priority-block { margin-bottom: 24px; }
+  .priority-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: var(--gray-100); border: 1px solid var(--gray-200); border-bottom: none; border-radius: 14px 14px 0 0; }
+  .priority-head .left { display: flex; align-items: center; gap: 12px; }
+  .priority-head .pri-chip { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 100px; letter-spacing: 0.1em; }
+  .pri-chip.p0 { background: var(--red); color: var(--black); }
+  .pri-chip.p1 { background: var(--yellow); color: var(--black); }
+  .pri-chip.p2 { background: rgba(255,107,107,0.5); color: var(--white); }
+  .pri-chip.p3 { background: var(--green); color: var(--black); }
+  .priority-head .title { font-size: 14px; color: var(--white); font-weight: 600; }
+  .priority-head .deadline { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gray-400); letter-spacing: 0.1em; }
+  .priority-tasks { background: var(--gray-100); border: 1px solid var(--gray-200); border-top: none; border-radius: 0 0 14px 14px; padding: 8px; }
+  .task-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; border-radius: 8px; cursor: pointer; transition: background 0.15s; }
+  .task-item:hover { background: var(--gray-150); }
+  .task-item.done .title { text-decoration: line-through; opacity: 0.5; }
+  .task-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--violet); margin-top: 2px; cursor: pointer; }
+  .task-body { flex: 1; }
+  .task-body .title { font-size: 14px; color: var(--white); font-weight: 500; margin-bottom: 4px; }
+  .task-body .meta { font-size: 12px; color: var(--gray-400); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  .table td .status { display: inline-flex; padding: 3px 10px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; }
+  .status-ok { background: rgba(95,224,164,0.12); color: var(--green); }
+  .status-pending { background: rgba(255,213,107,0.12); color: var(--yellow); }
+  .status-missing { background: rgba(255,107,107,0.12); color: var(--red); }
+
+  .ceo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .ceo-info { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 14px; padding: 24px; }
+  .ceo-info h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--violet); letter-spacing: 0.2em; margin-bottom: 14px; text-transform: uppercase; }
+  .ceo-info ul { list-style: none; }
+  .ceo-info li { padding: 6px 0; font-size: 13px; color: var(--gray-400); }
+  .ceo-info li strong { color: var(--white); font-weight: 600; }
+
+  .visual-multi { margin-top: 24px; height: 120px; background: linear-gradient(135deg, var(--violet), var(--blue)); border-radius: 12px; display: flex; gap: 3px; padding: 3px; position: relative; }
+  .visual-multi .v-panel { flex: 1; background: linear-gradient(135deg, #2d1a4d, #1a1230); border-radius: 8px; position: relative; }
+  .visual-multi .v-label { position: absolute; bottom: 12px; right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(244,246,255,0.9); letter-spacing: 0.15em; }
+
+  .direction-box { background: linear-gradient(135deg, var(--gray-100) 0%, rgba(106,60,255,0.1) 100%); border: 1px solid var(--gray-200); border-radius: 16px; padding: 28px 32px; margin-bottom: 16px; }
+  .direction-box .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--violet); letter-spacing: 0.2em; margin-bottom: 12px; text-transform: uppercase; }
+  .direction-box p { font-size: 15px; color: var(--white); line-height: 1.7; }
+
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-cell { border-bottom: 1px solid var(--gray-200); }
+    .stat-cell:nth-child(2) { border-right: none; }
+    .ceo-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand-logo" href="index.html">
+      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--white)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
+      <span class="divider"></span>
+      <span class="tag">LH Project Hub</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="LH_업무리스트_v2_05_21.html" class="active">업무</a>
+      <a href="LH_+@콘텐츠기획제안_웹형_05_21.html">기획 제안</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-content">
+    <div class="badge">
+      <span class="dot"></span>
+      <span>D—11 · WORK STREAM</span>
+    </div>
+
+    <h1 class="display">
+      업무 리스트<br>
+      <span style="background: linear-gradient(120deg, var(--violet) 0%, var(--blue) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">6월 1일 D-Day까지</span>
+    </h1>
+
+    <p class="lead">
+      P0–P3 우선순위 기반 워크 To-Do. 5월 22일 영상 시안 3건 마감부터 6월 1일 정상 운영 개시까지, 일월(ILWALL)의 모든 작업을 한 화면에서.
+    </p>
+
+    <div class="progress-card">
+      <div class="label">// Overall Progress</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+      <div class="progress-meta">
+        <span>이미지 시안 5/7 완료 · 영상화 0/7 · 사장님실 미디어아트 신규</span>
+        <span><strong>60%</strong></span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="label">Creative</div>
+        <div class="value">7<span style="font-size:16px; color: var(--gray-400)">건</span></div>
+      </div>
+      <div class="stat-cell">
+        <div class="label">D-Day</div>
+        <div class="value violet">11<span style="font-size:16px; color: var(--gray-400)">일</span></div>
+      </div>
+      <div class="stat-cell">
+        <div class="label">5/22 Deliverable</div>
+        <div class="value">3<span style="font-size:16px; color: var(--gray-400)">건</span></div>
+      </div>
+      <div class="stat-cell">
+        <div class="label">24개월 누적</div>
+        <div class="value">480+</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="s">
+  <div class="container">
+    <span class="section-num">01 — Direction</span>
+    <h2>이번 주 방향성</h2>
+    <p class="section-desc">
+      프로젝트 측의 방향성은 "정적 이미지·인포그래픽이 아닌, AI 활용 영상·숏츠 형태"입니다. 일월의 핵심 작업은 기존 이미지 시안 5건의 영상화와, 신규 2건(밸런스게임 + 사장님실 미디어아트)의 신규 제작입니다.
+    </p>
+
+    <div class="direction-box">
+      <div class="label">// Key Direction</div>
+      <p>6월 오픈 콘텐츠는 영상 형태가 메인이 됩니다. 카드뉴스 톤에서 벗어나, 일월(ILWALL)의 시네마틱·AI·3D 역량이 화면에 직접 드러나도록 영상화 작업이 우선입니다.</p>
+    </div>
+
+    <div class="alerts">
+      <div class="alert alert-ok">
+        <div class="icon">✓</div>
+        <div class="body">
+          <strong>7번째 크리에이티브 콘텐츠 · 해결 (5/21)</strong>
+          7번째 콘텐츠는 사장님실 멀티비전 미디어아트로 통합 결정.
+        </div>
+      </div>
+      <div class="alert alert-ok">
+        <div class="icon">✓</div>
+        <div class="body">
+          <strong>사장님실 송출 방식 · 정리</strong>
+          5760×1080(3대 통합) 우선 작업, 개별 1920×1080 백업 동시 출력.
+        </div>
+      </div>
+      <div class="alert alert-progress">
+        <div class="icon">→</div>
+        <div class="body">
+          <strong>AI 숏츠 톤 레퍼런스 · 진행 중</strong>
+          일월팀이 자체 리서치로 톤 정의. 별도 가이드 파일 작성 예정.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="container">
+    <span class="section-num">02 — Priorities</span>
+    <h2>우선순위별 To-Do</h2>
+    <p class="section-desc">
+      체크박스를 누르면 완료 표시됩니다. 페이지 새로고침 시 초기화되므로 진행 상황은 메인 협업 채널에 별도 공유 부탁드립니다.
+    </p>
+
+    <div class="priority-block">
+      <div class="priority-head">
+        <div class="left">
+          <span class="pri-chip p0">P0 · CRITICAL</span>
+          <span class="title">5/22(D-10)까지 · 영상 시안 1차 공유</span>
+        </div>
+        <span class="deadline">⏰ 1일 남음</span>
+      </div>
+      <div class="priority-tasks">
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">갓생루틴 1화 — "오늘부터 하나만 시작해보기"</div>
+            <div class="meta"><span class="chip chip-blue">이미지 시안 ✓</span><span>AI 숏츠 영상 시안 1차 공유</span></div>
+          </div>
+        </label>
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">워크루틴 1화 — "사이드 퀘스트"</div>
+            <div class="meta"><span class="chip chip-blue">이미지 시안 ✓</span><span>게임형 비주얼 살린 숏츠 영상 시안</span></div>
+          </div>
+        </label>
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">LH 플레이스 1호 — "혼자보다 같이, 그게 LH니까"</div>
+            <div class="meta"><span class="chip chip-blue">이미지 시안 ✓</span><span>따뜻한 톤 숏츠 영상 시안</span></div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="priority-block">
+      <div class="priority-head">
+        <div class="left">
+          <span class="pri-chip p1">P1 · HIGH</span>
+          <span class="title">5/24(D-8)까지 · 6월 콘텐츠 컨펌 마감</span>
+        </div>
+        <span class="deadline">⏰ 3일 남음</span>
+      </div>
+      <div class="priority-tasks">
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">갓생루틴 2화 — "MZ 트렌드 능력고사"</div>
+            <div class="meta"><span class="chip chip-blue">이미지 시안 ✓</span><span>시험지 UI 활용 숏츠 영상 시안</span></div>
+          </div>
+        </label>
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">워크루틴 2화 — "AI 직무 꿀팁"</div>
+            <div class="meta"><span class="chip chip-blue">이미지 시안 ✓</span><span>AI 챗봇 캐릭터 활용 숏츠 영상 시안</span></div>
+          </div>
+        </label>
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">P0 3건 수정 / 2차 영상본</div>
+            <div class="meta"><span>1차 피드백 반영 후 재제작</span></div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="priority-block">
+      <div class="priority-head">
+        <div class="left">
+          <span class="pri-chip p2">P2 · MEDIUM</span>
+          <span class="title">5/28(D-4)까지 · 시운전 시작 전</span>
+        </div>
+        <span class="deadline">⏰ 7일 남음</span>
+      </div>
+      <div class="priority-tasks">
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">LH 플레이스 2호 — 밸런스게임 (ex. 야근 없는 팀 vs 성과급 2배)</div>
+            <div class="meta"><span class="chip chip-red">신규 시안</span><span>시안 + 영상 신규 제작</span></div>
+          </div>
+        </label>
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">🏢 사장님실 멀티비전 미디어아트 (= 7번째 크리에이티브)</div>
+            <div class="meta"><span class="chip chip-red">신규 시안</span><span class="chip chip-violet">5760×1080 / 16:3</span><span>15~30초 무한 루프</span></div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="priority-block">
+      <div class="priority-head">
+        <div class="left">
+          <span class="pri-chip p3">P3 · LATER</span>
+          <span class="title">6/1 이후 적용 가능</span>
+        </div>
+        <span class="deadline">⏰ 11일+</span>
+      </div>
+      <div class="priority-tasks">
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">엘리베이터용 분할 레이아웃 개발 시안</div>
+            <div class="meta"><span>착수보고서 p.21 · 컨펌 일정에 따라 6월 오픈 후 적용</span></div>
+          </div>
+        </label>
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">50인치 로비 · 사무동 레이아웃 시안</div>
+            <div class="meta"><span>웹 분할 레이아웃 개발 필요</span></div>
+          </div>
+        </label>
+        <label class="task-item">
+          <input type="checkbox">
+          <div class="task-body">
+            <div class="title">7월 콘텐츠 사전 기획 (시즌 특화)</div>
+            <div class="meta"><span>여름 본격 시즌</span></div>
+          </div>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="container">
+    <span class="section-num">03 — Matrix</span>
+    <h2>크리에이티브 7건 상태 매트릭스</h2>
+    <table class="table">
+      <thead>
+        <tr><th>#</th><th>Category</th><th>Title</th><th>Sketch</th><th>PDF Status</th><th>Video</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td>자기개발</td><td>갓생루틴 1화 — 오늘부터 하나만</td><td><span class="status status-ok">SKETCH ✓</span></td><td>완료[컨펌필요]</td><td><span class="status status-pending">PENDING</span></td></tr>
+        <tr><td>02</td><td>자기개발</td><td>갓생루틴 2화 — MZ 트렌드 능력고사</td><td><span class="status status-ok">SKETCH ✓</span></td><td>검토중</td><td><span class="status status-pending">PENDING</span></td></tr>
+        <tr><td>03</td><td>워크루틴</td><td>워크루틴 1화 — 사이드 퀘스트</td><td><span class="status status-ok">SKETCH ✓</span></td><td>완료[컨펌필요]</td><td><span class="status status-pending">PENDING</span></td></tr>
+        <tr><td>04</td><td>워크루틴</td><td>워크루틴 2화 — AI 직무 꿀팁</td><td><span class="status status-ok">SKETCH ✓</span></td><td>검토중</td><td><span class="status status-pending">PENDING</span></td></tr>
+        <tr><td>05</td><td>사내소통</td><td>LH 플레이스 1호 — 혼자보다 같이</td><td><span class="status status-ok">SKETCH ✓</span></td><td>완료[컨펌필요]</td><td><span class="status status-pending">PENDING</span></td></tr>
+        <tr><td>06</td><td>사내소통</td><td>LH 플레이스 2호 — 밸런스게임</td><td><span class="status status-missing">MISSING</span></td><td>검토중</td><td><span class="status status-missing">NEW</span></td></tr>
+        <tr class="highlight"><td>07</td><td>🏢 사장님실</td><td>사장님실 멀티비전 미디어아트 (5/21 결정)</td><td><span class="status status-missing">MISSING</span></td><td>신규 기획</td><td><span class="status status-missing">NEW</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="s">
+  <div class="container">
+    <span class="section-num">04 — CEO Room</span>
+    <h2>사장님실 콘텐츠 가이드</h2>
+    <p class="section-desc">
+      본사 19층 사장실 접견실 멀티비전 4대. USB 송출 방식이며, 7번째 크리에이티브 콘텐츠와 통합 작업.
+    </p>
+
+    <div class="visual-multi">
+      <div class="v-panel"></div>
+      <div class="v-panel"></div>
+      <div class="v-panel"></div>
+      <span class="v-label">5760 × 1080 / 16:3 MULTIVISION</span>
+    </div>
+
+    <div class="ceo-grid">
+      <div class="ceo-info">
+        <h4>// Installation Context</h4>
+        <ul>
+          <li><strong>Location</strong> · 본사 19층 사장실 접견실</li>
+          <li><strong>Device</strong> · 멀티비전 4대 (가로 3대 + 1대)</li>
+          <li><strong>Distribution</strong> · USB 송출 (외부망 X)</li>
+          <li><strong>Headline</strong> · "About LH — 든든한 파트너"</li>
+          <li><strong>Reference</strong> · _Ref/사장님실.mp4 (1920×1080)</li>
+        </ul>
+      </div>
+      <div class="ceo-info">
+        <h4>// Production Spec</h4>
+        <ul>
+          <li><strong>Format</strong> · MP4 (H.264 / HEVC)</li>
+          <li><strong>FPS</strong> · 30fps</li>
+          <li><strong>Length</strong> · 15–30초 무한 루프</li>
+          <li><strong>Safe Zone</strong> · 상하좌우 5%</li>
+          <li><strong>Bezel</strong> · 1/2/3 경계선 핵심 요소 금지</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px; margin: 40px 0 12px; color:var(--white);">사이즈 옵션</h3>
+    <table class="table">
+      <thead>
+        <tr><th>Option</th><th>Setup</th><th>Resolution</th><th>Ratio</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight"><td>A ⭐</td><td>3대 통합</td><td>5760 × 1080</td><td>16:3</td><td>사진상 LH 로고가 3대에 펼쳐짐 → 가장 유력</td></tr>
+        <tr><td>B</td><td>3대 통합 (4K)</td><td>11520 × 2160</td><td>16:3</td><td>고해상도</td></tr>
+        <tr><td>C</td><td>4대 통합</td><td>7680 × 1080</td><td>64:9</td><td>4대 모두 사용 시</td></tr>
+        <tr><td>D</td><td>개별 (현재 샘플)</td><td>1920 × 1080 ×3</td><td>16:9</td><td>현 mp4 = FHD 단일</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-logo">
+      <svg viewBox="0 0 257.05 94.98" fill="currentColor" style="color: var(--white)"><rect x="33.28" width="18.96" height="94.98"/><rect width="18.96" height="94.98"/><rect x="238.09" width="18.96" height="94.98"/><rect x="204.81" width="18.96" height="94.98"/><rect x="171.59" width="18.96" height="94.98"/><polygon points="71.19 94.98 52.24 94.98 83.48 0 102.43 0 71.19 94.98"/><rect x="102.43" width="18.96" height="94.98"/><polygon points="140.35 94.98 121.39 94.98 152.63 0 171.59 0 140.35 94.98"/></svg>
+    </div>
+    <p>
+      ILWALL × INTELLIAN SYSTEMS · LH KOREA LAND & HOUSING CORP.<br>
+      LAST UPDATED 2026.05.21 · <a href="index.html">← BACK TO HUB</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.task-item input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', e => {
+      e.target.closest('.task-item').classList.toggle('done', e.target.checked);
+    });
+  });
+</script>
+
+</body>
+</html>
